@@ -5,9 +5,8 @@ import { doc, setDoc } from "firebase/firestore";
 import { ProdutosTipos } from "@/app/types";
 import Image from "next/image";
 import Link from "next/link";
-import gsap from "gsap";
+import { ArrowLeft, ArrowUpRight, ShoppingBag } from "lucide-react";
 import { useEffect, useState } from "react";
-import ButtonFill from "@/app/components/ButtonFill";
 import { useRouter } from "next/navigation"; 
 import icons from ".";
 
@@ -18,7 +17,6 @@ interface cardItem {
 const BuyCard = ({ produto }: cardItem) => {
   const router = useRouter(); 
   const [showNotification, setShowNotification] = useState(false);
-  const [animation, setAnimation] = useState<boolean>(false);
 
 
   // Fluxo de COMPRA IMEDIATA: Adiciona e Redireciona APÓS confirmação do Firebase.
@@ -80,146 +78,89 @@ const BuyCard = ({ produto }: cardItem) => {
 
 
   useEffect(() => {
-    gsap.fromTo(
-      ".card-animated",
-      { x: -50, scale: 0, blur: 1 },
-      { x: 0, scale: 1, duration: 1, ease: "power3.inOut", blur: 0 }
-    );
-    setAnimation(true);
-  }, []);
-
-  useEffect(() => {
-    if (animation) {
-      gsap.fromTo(
-        ".cascade-effect",
-        { x: -10, filter: "blur(10px)" },
-        { x: 0, filter: "blur(0px)", duration: 1.5, ease: "power2.out", stagger: 0.5 }
-      );
-    }
-  }, [animation]);
-  
-  
-  useEffect(() => {
     if (showNotification) {
         const timer = setTimeout(() => setShowNotification(false), 3000);
         return () => clearTimeout(timer);
     }
   }, [showNotification]);
 
-
+  const price = new Intl.NumberFormat("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+  }).format(produto.price);
 
   return (
-    <div className="card-animated">
-      
-  
-      {showNotification && (
-        <div className="fixed flex justify-center items-center gap-5 top-20 right-5 z-50 p-4 bg-green-500 text-white font-semibold rounded-lg shadow-xl animate-bounce">
-          <Image src={icons.check} alt="check" width={40} height={40}/> <p className="font-extralight">Item adicionado ao carrinho!</p>
+    <article className="relative mx-auto w-full max-w-6xl rounded-[2rem] bg-surface-panel text-ink-light">
+      <Link
+        href="/"
+        className="absolute right-0 top-0 flex items-center gap-2 rounded-bl-3xl bg-surface-base px-5 py-3 text-sm font-medium text-ink-secondary transition-colors hover:text-ink-light focus-visible:outline-2 focus-visible:outline-accent"
+      >
+        <ArrowLeft size={16} aria-hidden="true" />
+        Voltar
+      </Link>
+
+      <div role="status" className="fixed bottom-5 right-5 z-50">
+        {showNotification && (
+          <p className="flex items-center gap-3 rounded-2xl border border-accent/30 bg-surface-panel px-4 py-3 text-sm text-ink-light shadow-xl">
+            <Image src={icons.check} alt="" width={28} height={28} />
+            Item adicionado ao carrinho!
+          </p>
+        )}
+      </div>
+
+      <div className="grid gap-6 p-4 pt-14 sm:p-6 sm:pt-14 md:grid-cols-[1.15fr_1fr] md:items-center md:gap-8 lg:gap-12 lg:p-8 lg:pt-14">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-surface-light">
+          <Image
+            src={produto.imgPath}
+            alt={produto.nome}
+            fill
+            sizes="(min-width: 1200px) 580px, (min-width: 768px) 55vw, 100vw"
+            className="object-contain"
+          />
         </div>
-      )}
 
-      <div className="flex card-container w-[25rem] h-[55rem] md:w-[50rem] md:h-[50rem] hover:scale-104 transition-all duration-150 ease-in-out ">
-        <article className="flex flex-col md:flex-row md:justify-center md:items-center h-full w-full ">
-          
-          {/* Seção de Imagem */}
-          <section className="cascade-effect flex items-center w-full md:w-[55%] h-full px-5 pt-14 md:pt-0">
-            <Image
-              src={produto.imgPath}
-              alt={produto.nome}
-              height={400}
-              width={400}
-              className="w-full h-[80%] rounded-2xl"
+        <div className="flex flex-col gap-5 px-1 pb-2 sm:px-3 md:py-4">
+          <div className="space-y-3">
+            {produto.category && (
+              <p className="text-xs font-semibold uppercase tracking-widest text-accent">
+                {produto.category}
+              </p>
+            )}
+            <h1 className="storefront-light-text text-balance break-words text-2xl font-semibold leading-tight sm:text-3xl lg:text-4xl">
+              {produto.nome}
+            </h1>
+            <p className="storefront-light-text text-2xl font-semibold tabular-nums">{price}</p>
+          </div>
+
+          <p className="flex items-center gap-2 border-y border-ink-light/10 py-4 text-sm text-ink-secondary">
+            <span
+              aria-hidden="true"
+              className={`size-2 rounded-full ${produto.stock > 0 ? "bg-accent" : "bg-ink-subtle"}`}
             />
-          </section>
-          
-          {/* Seção de Detalhes e Botões */}
-          <section className="flex flex-col justify-evenly items-center w-full md:w-[45%] h-[80%]">
-            <section className="cascade-effect w-full md:w-[auto] flex flex-col text-center gap-5 ps-5 md:ps-0">
-              <div className="flex flex-col gap-2">
-                <h1 className="font-bold text-md">{produto.nome}</h1>
-                <span className="text-2xl font-bold text-black">
-                  R$ {produto.price}
-                </span>
-              </div>
-              
-              {/* Opções de Cor */}
-              <div className="flex md:flex-col justify-start items-start gap-2 h-[auto] md:h-20 w-full">
-                <span className="font-bold">Cor</span>
-                <div className="rounded-2xl h-5 w-5 border-1 p-[2px]">
-                  <div className="rounded-2xl h-full w-full bg-black" />
-                </div>
-              </div>
-              
-              {/* Opções de Tamanho */}
-              <section className="flex md:flex-col justify-start items-start gap-2 h-[auto] md:h-20 w-full">
-                <span className="font-bold">Tamanho</span>
-                <div className="flex gap-3 w-full">
-                  {/* ... (Seus divs de Tamanho P, M, G, GG) ... */}
-                  <div className="rounded-2xl h-7 w-7 border-1 bg-black p-1">
-                    <div className="flex items-center justify-center rounded-2xl h-full w-full">
-                      <span className="text-sm text-white">P</span>
-                    </div>
-                  </div>
-                  <div className="rounded-2xl h-7 w-7 border-1  p-1">
-                    <div className="flex items-center justify-center rounded-2xl h-full w-full">
-                      <span className="text-sm">M</span>
-                    </div>
-                  </div>
-                  <div className="rounded-2xl h-7 w-7 border-1 p-1">
-                    <div className="flex items-center justify-center rounded-2xl h-full w-full">
-                      <span className="text-sm ">G</span>
-                    </div>
-                  </div>
-                  <div className="rounded-2xl h-7 w-7 border-1 p-1">
-                    <div className="flex items-center justify-center rounded-2xl h-full w-full">
-                      <span className="text-sm ">GG</span>
-                    </div>
-                  </div>
-                </div>
-              </section>
-            </section>
+            {produto.stock > 0 ? "Em estoque" : "Indisponível"}
+          </p>
 
-            {/* Seção de Botões de Ação */}
-            <section className="cascade-effect flex flex-col w-[80%] px-4 gap-2">
-              
-              {/* Botão COMPRAR (Adiciona e Redireciona) */}
-              <div className="h-full w-full">
-                <ButtonFill
-                  onClick={() => handleBuyNow(produto)}
-                  label="Comprar"
-                  bg="bg-green-300"
-                  bgmask="bg-green-400"
-                  font="bold"
-                  textColor="black"
-                  textColorHover="black"
-                />
-              </div>
-
-              {/* Botão ADICIONAR AO CARRINHO (Apenas Adiciona) */}
-              <ButtonFill
-                onClick={() => handleAddToCart(produto)}
-                label="Adicionar ao carrinho"
-                bg="bg-black"
-                bgmask="bg-white"
-                font="extralight"
-                textColor="white"
-                textColorHover="black"
-              />
-            </section>
-          </section>
-        </article>
-        
-        {/* Back button */}
-        <div className="card-back-button">
-          <Link
-            href="/"
-            className="flex justify-center items-center h-[80%] w-[80%] bg-gray-500/50 rounded-2xl hover:scale-110 hover:border-1 hover:border-amber-50/40 transition-all ease-in-out duration-100"
-          >
-            <p className="text-white font-extralight">Voltar</p>
-          </Link>
+          <div className="grid gap-3">
+            <button
+              type="button"
+              onClick={() => handleBuyNow(produto)}
+              className="flex min-h-12 cursor-pointer items-center justify-between rounded-xl bg-accent px-4 font-semibold text-surface-base transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              Comprar
+              <ArrowUpRight size={19} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => handleAddToCart(produto)}
+              className="flex min-h-12 cursor-pointer items-center justify-between storefront-light-text rounded-xl border border-ink-light/20 px-4 font-medium transition-colors hover:bg-ink-light/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              Adicionar ao carrinho
+              <ShoppingBag size={18} aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </div>
-    </div>
+    </article>
   );
 };
 

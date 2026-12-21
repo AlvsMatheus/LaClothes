@@ -34,7 +34,7 @@ const Page = () => {
 
   if (!produto) {
     return (
-      <div className="flex bg-black justify-center items-center h-screen text-white">
+      <div className="flex bg-canvas justify-center items-center h-screen text-ink-light">
          <Image
           src={loadingImg.imgPath} 
           alt="loading gif"
@@ -47,7 +47,7 @@ const Page = () => {
   }
 
   return (
-    <article className="flex bg-[url('/hero-background.jpg')] justify-center items-center min-h-screen w-full py-10 mt-30">
+    <article className="mt-30 min-h-screen w-full bg-surface-base px-4 py-6 sm:px-6 sm:py-10">
         {produto && <BuyCard produto={produto}/>}
     </article>
   )

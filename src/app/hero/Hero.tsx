@@ -2,7 +2,7 @@ import ItemsSection from './ItemsSection'
 
 const Hero = () => {
   return (
-    <section className='flex flex-col gap-10 bg-[url(/hero-background.jpg)]'>
+    <section className='flex flex-col gap-10'>
       <ItemsSection label="Em alta" category="em-alta" />
       <ItemsSection label="Roupas" category="roupas" />
       <ItemsSection label="Calçados" category="calcados" />

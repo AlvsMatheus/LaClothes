@@ -1,6 +1,6 @@
 import type { StaticImageData } from 'next/image';
 import logo from './logo.png';
-import heroImage from './hero-image.jpg';
+import heroImage from './hero-urban-trio.png';
 import google from './google-logo.png';
 import linkedin from './linkedin-logo.png'
 import github from './github-logo.png'

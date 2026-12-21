@@ -126,7 +126,7 @@ const PaySection = () => {
 
   if (authLoading) {
         return (
-        <div className="flex bg-black justify-center items-center h-screen text-white">
+        <div className="flex bg-canvas justify-center items-center h-screen text-ink-light">
            <Image
             src={loadingImg.imgPath} 
             alt="loading gif"
@@ -140,7 +140,7 @@ const PaySection = () => {
   
     if (!user) {
         return (
-            <div className="flex justify-center items-center h-screen text-white bg-black p-4">
+            <div className="flex justify-center items-center h-screen text-ink-light bg-canvas p-4">
                 <p className="text-xl text-center">
                     Faça login para prosseguir para o pagamento.
                 </p>
@@ -155,8 +155,8 @@ const PaySection = () => {
         <ButtonFill
             onClick={() => router.push("/sign")} 
             label="Fazer Login para Pagar"
-            bg="bg-red-400"
-            bgmask="bg-red-500"
+            bg="bg-danger"
+            bgmask="bg-danger-strong"
             font="bold"
             textColor="white"
             textColorHover="white/90"
@@ -165,8 +165,8 @@ const PaySection = () => {
         <ButtonFill
             onClick={handlePayment} 
             label="Ir ao pagamento"
-            bg="bg-green-400"
-            bgmask="bg-green-500"
+            bg="bg-success"
+            bgmask="bg-success-strong"
             font="bold"
             textColor="white"
             textColorHover="white/90"
@@ -175,19 +175,19 @@ const PaySection = () => {
 
   return (
     <article className="flex flex-col gap-10 justify-evenly w-full min-h-full px-10 py-10">
-      <section className="text-white font-bold text-center text-3xl">
+      <section className="text-ink-light font-bold text-center text-3xl">
         Resumo do Pedido:
       </section>
-      <section className="h-30 w-full flex flex-col justify-center items-start gap-7 text-white font-bold">
+      <section className="h-30 w-full flex flex-col justify-center items-start gap-7 text-ink-light font-bold">
         <form
           onSubmit={handleSubmit}
-          className="flex border-1 border-blue-500 rounded-3xl h-10"
+          className="flex border-1 border-info-strong rounded-3xl h-10"
         >
           <div className="h-full w-full">
             <label htmlFor="ifrete" className="sr-only" />
             <input
               placeholder="Digite seu Cep"
-              className="h-full w-full text-black bg-white rounded-l-3xl focus:outline-0 px-3"
+              className="h-full w-full text-canvas bg-ink-light rounded-l-3xl focus:outline-0 px-3"
               id="ifrete"
               type="text"
               value={cep}
@@ -198,7 +198,7 @@ const PaySection = () => {
             type="submit"
             onMouseEnter={() => setmoto(true)}
             onMouseLeave={() => setmoto(false)}
-            className="flex justify-center items-center group overflow-hidden w-15 h-full bg-blue-400 rounded-r-3xl cursor-pointer"
+            className="flex justify-center items-center group overflow-hidden w-15 h-full bg-info rounded-r-3xl cursor-pointer"
           >
             <Image
               src={icons.arrow}
@@ -219,12 +219,12 @@ const PaySection = () => {
           </button>
         </form>
         {isLoading ? (
-          <p className="text-gray-400">Calculando frete...</p>
+          <p className="text-gray-mid">Calculando frete...</p>
         ) : isError ? (
-          <p className="text-red-400">Erro ao calcular frete</p>
+          <p className="text-danger">Erro ao calcular frete</p>
         ) : (
           <select
-            className="focus:outline-0 bg-black text-white w-full mt-2"
+            className="focus:outline-0 bg-canvas text-ink-light w-full mt-2"
             onChange={handleSelectFrete}
             value={freteSelecionado?.id || ""}
           >
@@ -238,7 +238,7 @@ const PaySection = () => {
         )}
       </section>
 
-      <section className="flex flex-col gap-10 justify-evenly items-center w-full text-white font-bold">
+      <section className="flex flex-col gap-10 justify-evenly items-center w-full text-ink-light font-bold">
         <div className="w-full flex justify-between">
           <span>Subtotal:</span>
           <span>R$ {subTotal.toFixed(2)}</span>

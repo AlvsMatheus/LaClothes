@@ -116,28 +116,28 @@ const ItemsSection = ({ label, category }: ItemsSectionProps) => {
   };
 
   return (
-    <article ref={sectionRef} className="flex flex-col min-h-screen py-10">
+    <article id={category} ref={sectionRef} className="scroll-mt-40 flex flex-col min-h-screen py-10">
       <section className="flex justify-start items-center w-full">
         <div className="flex flex-col gap-10 justify-center items-center ps-10 md:ps-20">
           <div className="flex flex-col gap-2">
-            <h1 className="text-[#e8e8e8] font-bold text-5xl">{label}</h1>
+            <h1 className="text-header-surface font-bold text-5xl">{label}</h1>
             <div
-              className={`h-1 bg-[#e8e8e8] transition-all ease-in-out duration-1000 ${
+              className={`h-1 bg-header-surface transition-all ease-in-out duration-1000 ${
                 underline ? "w-[100%]" : "w-[0%]"
               }`}
             />
           </div>
           <div className="flex w-full">
             <a
-              className="relative group w-30 border-2 border-sky-100 rounded overflow-hidden"
+              className="relative group w-30 border-2 border-header-surface rounded overflow-hidden" style={{ color: "var(--header-surface, #e8e8e8)" }}
               href="#"
             >
-              <h1 className="relative z-10 text-white group-hover:text-black text-[18px] font-extralight leading-5 px-3 py-2 transition-all ease-in-out duration-500">
+              <span className="relative z-10 block px-3 py-2 text-[18px] font-extralight leading-5 group-hover:text-black">
                 VER TODOS
-              </h1>
+              </span>
               <div
                 className="absolute top-0 left-0 w-[0%] group-hover:w-[100%]
-               h-full bg-amber-50 transition-all ease-in-out duration-500"
+               h-full bg-header-surface transition-all ease-in-out duration-500"
               />
             </a>
           </div>
@@ -146,10 +146,10 @@ const ItemsSection = ({ label, category }: ItemsSectionProps) => {
       <section>
         {/* move to right and left */}
         <section className="hidden lg:flex justify-end w-full h-20">
-          <div className="flex justify-between items-center p-6 h-full w-40 text-white">
+          <div className="flex justify-between items-center p-6 h-full w-40 text-ink-light">
             <button
-              className="group hover:cursor-pointer"
-              onClick={() => scroll("left")}
+              type="button" className="storefront-light-text group hover:cursor-pointer"
+              aria-label="Ver produtos anteriores" onClick={() => scroll("left")}
             >
               <ArrowLeft
                 height={40}
@@ -158,8 +158,8 @@ const ItemsSection = ({ label, category }: ItemsSectionProps) => {
               />
             </button>
             <button
-              className="group hover:cursor-pointer"
-              onClick={() => scroll("right")}
+              type="button" className="storefront-light-text group hover:cursor-pointer"
+              aria-label="Ver pr?ximos produtos" onClick={() => scroll("right")}
             >
               <ArrowRight
                 height={40}

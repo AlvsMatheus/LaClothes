@@ -40,35 +40,35 @@ const ItemCart = ( { item, userId }: Product ) => {
 
 
   return (
-    <section className='hidden md:flex flex-col w-full p-4 gap-4 bg-white/10 backdrop-blur-2xl rounded-2xl'>
+    <section className='hidden md:flex flex-col w-full p-4 gap-4 bg-ink-light/10 backdrop-blur-2xl rounded-2xl'>
         <section className='flex justify-between items-center h-[20%] w-[100%] border-b-amber-50 '>
-           <h1 className='text-white font-bold text-1xl'>
+           <h1 className='text-ink-light font-bold text-1xl'>
               Produto e serviço
            </h1>
         </section>
-          <section className='flex justify-between items-center h-30 w-full bg-amber-50/5 rounded-2xl px-5'>
+          <section className='flex justify-between items-center h-30 w-full bg-warm-light/5 rounded-2xl px-5'>
             <div className='flex gap-1'>
-              <span className='text-white font-bold'>
+              <span className='text-ink-light font-bold'>
                 Valor Total:
               </span>
-              <span className='text-white font-bold'>
+              <span className='text-ink-light font-bold'>
                 R$ {(Number(item.price) * item.quantity).toFixed(2)}
               </span>
             </div>
             <div className='flex justify-center items-center gap-3 h-full'>
               <div className='flex flex-col justify-center items-center gap-4 h-full'>
-                <div className='text-white font-bold'>Quantidade</div>
-                <div className='flex gap-4 text-white font-bold'>
+                <div className='text-ink-light font-bold'>Quantidade</div>
+                <div className='flex gap-4 text-ink-light font-bold'>
                   <button 
                   onClick={handleDecrease}
-                  className='cursor-pointer p-2 bg-white/20 rounded-full hover:bg-white/40 '>
-                    <Minus size={10} color="white" />
+                  className='cursor-pointer p-2 bg-ink-light/20 rounded-full hover:bg-ink-light/40 '>
+                    <Minus size={10} className="text-ink-light" />
                   </button>
                   <span>{item.quantity}</span>
                   <button 
                   onClick={handleIncrease}
-                  className="cursor-pointer p-2 bg-white/20 rounded-full hover:bg-white/40">
-                    <Plus size={10} color="white" />
+                  className="cursor-pointer p-2 bg-ink-light/20 rounded-full hover:bg-ink-light/40">
+                    <Plus size={10} className="text-ink-light" />
                   </button>
                 </div>
               </div>
@@ -77,10 +77,10 @@ const ItemCart = ( { item, userId }: Product ) => {
               className='cursor-pointer hover:scale-110 transition'
               onClick={handleDelete}
               >
-                <Trash2 size={20} color='red'/>
+                <Trash2 size={20} className="text-danger-strong"/>
               </button>
           </section>
-          <section className='flex h-full w-full justify-center items-center bg-amber-50/5 rounded-2xl'>
+          <section className='flex h-full w-full justify-center items-center bg-warm-light/5 rounded-2xl'>
               <div className='flex h-full p-4'>
                 <Image
                 alt={item.nome}
@@ -91,10 +91,10 @@ const ItemCart = ( { item, userId }: Product ) => {
                 />
               </div>
               <div className='flex flex-col gap-8 items-center w-full h-full'>
-                <p className='text-nowrap text-[20px] text-white font-bold'>
+                <p className='text-nowrap text-[20px] text-ink-light font-bold'>
                   {item.nome}
                 </p>
-                <span className='font-bold text-white'>
+                <span className='font-bold text-ink-light'>
                  R${item.price}
                 </span>
               </div>

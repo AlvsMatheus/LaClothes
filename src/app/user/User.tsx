@@ -1,97 +1,128 @@
-"use client"
-import React, { useState, useEffect } from 'react';
-import { onAuthStateChanged } from 'firebase/auth';
-import { auth } from '../config/config-firebase';
-import Sign from '../sign/Sign';
-import { User as FirebaseUser } from 'firebase/auth';
+"use client";
 
+import { useEffect, useState } from "react";
+import type { User as FirebaseUser } from "firebase/auth";
+import { collection, onSnapshot } from "firebase/firestore";
+import { ArrowUpRight, LockKeyhole, Mail, ShoppingBag } from "lucide-react";
+import Link from "next/link";
+import useAuth from "@/hooks/useAuth";
+import { db } from "../config/config-firebase";
+import Sign from "../sign/Sign";
 
-const User = () => {
-  const [firebaseUser, setFirebaseUser] = useState<FirebaseUser | null>(null);
-  const [loading, setLoading] = useState<boolean>(true)
+const settings = [
+  { title: "Trocar e-mail", icon: Mail },
+  { title: "Alterar senha", icon: LockKeyhole },
+];
+
+type CartStatus = { status: "loading" | "error" } | { status: "ready"; count: number };
+
+function Profile({ user }: { user: FirebaseUser }) {
+  const [cart, setCart] = useState<CartStatus>({ status: "loading" });
+  const [failedPhoto, setFailedPhoto] = useState<string | null>(null);
+  const googleAccount = user.providerData.find(({ providerId }) => providerId === "google.com");
+  const name = user.displayName || googleAccount?.displayName || "Minha conta";
+  const photo = googleAccount?.photoURL || user.photoURL;
+  const initials = (user.displayName || googleAccount?.displayName || user.email || "LC")
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join("")
+    .toUpperCase();
+  const providers = user.providerData.map(({ providerId }) => {
+    if (providerId === "google.com") return "Google";
+    if (providerId === "password") return "E-mail e senha";
+    return providerId;
+  });
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      setFirebaseUser(user)
-      setLoading(false)
-    })
-
-    return () => unsubscribe();
-  }, [])
-
-   if (loading) {
-    return (
-      <div className="text-white flex items-center justify-center h-screen">
-        Carregando...
-      </div>
-    )
-  }
-
-  if (!firebaseUser) {
-    return <Sign />
-  }
-
+    const cartRef = collection(db, "users", user.uid, "cart");
+    return onSnapshot(
+      cartRef,
+      (snapshot) => setCart({ status: "ready", count: snapshot.size }),
+      () => setCart({ status: "error" }),
+    );
+  }, [user.uid]);
 
   return (
-    <article className='relative bg-[url(/hero-background.jpg)] bg-fixed mt-30 bg-indigo w-[100%] h-[140dvh] md:h-[240dvh] lg:h-[140dvh]'>
-        <article className='h-full w-full grid py-10 grid-rows-[600px_1fr] md:grid-rows-[350px_1fr]'>
-          <section className='md:h-100 w-full grid grid-rows-[300px_1fr] md:grid-rows-1 md:grid-cols-[400px_4fr] items-center justify-items-center md:flex-row px-10 md:px-0'>
-            <div className='rounded-full bg-gray-300 h-60 w-60 ' />
-            <div className='backdrop-blur-md grid grid-cols-3 bg-white/5 rounded-4xl w-full md:w-[90%] h-60 '>
-              <section>
-                <div className='flex flex-col mt-10 items-center justify-center'>
-                  <span className='text-white text-[17px] text-nowrap md:text-2xl font-extralight'>Comentários</span>
-                  <span className='text-white font-bold mt-15 text-4xl'>20</span>
-                </div>
-              </section>
-              <section>
-                <div className='flex flex-col mt-10 items-center justify-center'>
-                  <span className='text-white text-[17px] text-nowrap md:text-2xl font-extralight'>Salvos</span>
-                  <span className='text-white font-bold mt-15 text-4xl'>56</span>
-                </div>
-              </section>
-              <section>
-                <div className='flex flex-col mt-10 items-center justify-center'>
-                  <span className='text-white text-[17px] text-nowrap md:text-2xl font-extralight'>Carrinho</span>
-                  <span className='text-white font-bold mt-15 text-4xl'>0</span>
-                </div>
-              </section>
-            </div>
+    <main className="min-h-screen bg-surface-base px-4 pb-12 pt-36 text-ink-light sm:px-6 md:pt-40">
+      <div className="mx-auto grid max-w-5xl gap-5">
+        <header className="flex flex-col gap-5 rounded-3xl border border-ink-light/10 bg-surface-panel p-5 sm:flex-row sm:items-center sm:p-8">
+          <div className="grid size-20 shrink-0 place-items-center overflow-hidden rounded-full bg-surface-raised text-xl font-semibold text-accent">
+            {photo?.startsWith("https://") && photo !== failedPhoto ? (
+              // eslint-disable-next-line @next/next/no-img-element -- Firebase avatar URLs come from the user's identity provider.
+              <img src={photo} alt="" referrerPolicy="no-referrer" className="size-full object-cover" onError={() => setFailedPhoto(photo)} />
+            ) : (
+              <span aria-hidden="true">{initials}</span>
+            )}
+          </div>
+          <div className="min-w-0">
+            {name !== "Minha conta" && <p className="mb-1 text-sm text-ink-muted">Minha conta</p>}
+            <h1 className="break-words text-3xl font-semibold tracking-tight">{name}</h1>
+            {user.email && <p className="mt-1 break-words text-sm text-ink-muted">{user.email}</p>}
+          </div>
+        </header>
+
+        <div className="grid items-start gap-5 md:grid-cols-[2fr_1fr]">
+          <section className="rounded-3xl border border-ink-light/10 bg-surface-panel p-5 sm:p-7">
+            <h2 className="text-xl font-semibold">Preferências da conta</h2>
+            <dl className="my-5 grid gap-4 rounded-2xl bg-surface-base p-4 sm:grid-cols-2">
+              <div className="min-w-0">
+                <dt className="text-sm text-ink-muted">E-mail</dt>
+                <dd className="mt-1 break-words text-sm font-medium">{user.email || "Indisponível"}</dd>
+                {user.email && (
+                  <dd className={`mt-1 text-sm ${user.emailVerified ? "text-accent" : "text-ink-muted"}`}>
+                    {user.emailVerified ? "Verificado" : "Pendente de verificação"}
+                  </dd>
+                )}
+              </div>
+              <div>
+                <dt className="text-sm text-ink-muted">Método de acesso</dt>
+                <dd className="mt-1 text-sm font-medium">{providers.join(", ") || "Indisponível"}</dd>
+              </div>
+            </dl>
+            <ul className="divide-y divide-white/10 border-t border-ink-light/10">
+              {settings.map(({ title, icon: Icon }) => (
+                <li key={title} className="flex flex-wrap items-center justify-between gap-2 py-4">
+                  <span className="flex items-center gap-3 text-sm font-medium">
+                    <Icon size={17} aria-hidden="true" className="text-ink-muted" />
+                    {title}
+                  </span>
+                  <span className="text-sm text-ink-muted">Em breve</span>
+                </li>
+              ))}
+            </ul>
           </section>
-          <section className='h-full w-full px-10 py-10'>
-            <article className='flex flex-col h-full w-full p-4 backdrop-blur-md bg-white/5 rounded-4xl'>
-              <section className='flex items-center justify-center w-full h-30 text-white font-extralight text-center text-2xl'>
-                <h1>Preferências do Usuário</h1>
-              </section>
-              <section className='flex flex-col md:flex-row h-full w-full'>
-                <section className='md:hidden px-2'>
-                  <button
-                  className='text-white font-bold '
-                  >
-                    Perfil
-                  </button>
-                </section>
-                <section className='hidden md:block w-[20%] h-full'>
-                  <ul className='flex flex-col gap-5 p-2 text-white font-bold'>
-                    <li><button>Perfil</button></li>
-                    <li><button>Notificações</button></li>
-                    <li><button>Privacidade</button></li>
-                    <li><button>Segurança</button></li>
-                    <li><button>Trocar conta</button></li>
-                    <li><button>Autentificação</button></li>
-                    <li><button>Idioma</button></li>
-                  </ul>
-                </section>
-                <section className='w-full md:w-[80%] h-full p-2 text-white'>
-                  <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Reiciendis magni doloribus eos. Amet dolores ipsam ratione quibusdam consectetur? Fuga debitis aliquid perferendis eligendi, soluta laboriosam velit corporis ipsa eaque. Facilis!</p>
-                </section>
-              </section>
-            </article>
+
+          <section className="rounded-3xl border border-ink-light/10 bg-surface-panel p-5 sm:p-7">
+            <h2 className="flex items-center gap-3 text-xl font-semibold">
+              <ShoppingBag size={20} aria-hidden="true" className="text-accent" />
+              Carrinho
+            </h2>
+            <p role="status" className="mt-4 text-sm text-ink-secondary">
+              {cart.status === "ready"
+                ? `${cart.count} ${cart.count === 1 ? "produto diferente" : "produtos diferentes"} no carrinho`
+                : cart.status === "error"
+                  ? "Não foi possível consultar o carrinho."
+                  : "Consultando o carrinho…"}
+            </p>
+            <Link href="/cart" className="mt-5 inline-flex min-h-10 items-center gap-2 rounded-xl bg-accent px-4 text-sm font-semibold text-surface-base transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+              Abrir carrinho
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
           </section>
-        </article>
-      
-    </article>
-  )
+        </div>
+      </div>
+    </main>
+  );
 }
 
-export default User
+export default function User() {
+  const { user, isLoading } = useAuth();
+
+  if (isLoading) {
+    return <p role="status" className="grid min-h-screen place-items-center bg-surface-base pt-30 text-ink-secondary">Carregando sua conta…</p>;
+  }
+
+  return user ? <Profile key={user.uid} user={user} /> : <Sign />;
+}

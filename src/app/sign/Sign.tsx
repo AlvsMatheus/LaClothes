@@ -1,6 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
+import { useState, type FormEvent } from "react";
 import { auth, googleProvider } from "../config/config-firebase";
 import {
   signInWithEmailAndPassword,
@@ -10,6 +9,7 @@ import {
 import { useRouter } from "next/navigation";
 import { logoGoogle } from "@/assets";
 import Image from "next/image";
+import signStreetwear from "@/assets/sign-streetwear.png";
 
 const Sign = () => {
   const router = useRouter();
@@ -17,7 +17,7 @@ const Sign = () => {
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
 
-  const signIn = async (e: React.MouseEvent) => {
+  const signIn = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     try {
       let cred = null;
@@ -50,141 +50,88 @@ const Sign = () => {
     }
   };
 
-  const [mode, setMode] = useState<"Login" | "Register">("Login");
+  const [mode, setMode] = useState<"Login" | "Register">("Register");
+  const isLogin = mode === "Login";
+  const inputStyle =
+    "h-12 w-full rounded-xl border border-ink-light/15 bg-surface-base px-4 text-ink-light outline-none placeholder:text-ink-subtle focus-visible:border-accent";
 
-  const containerRef = useRef(null);
-  const [isAnimationComplete, setIsAnimationComplete] = useState(false);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from([".login-title", ".form-element"], {
-        opacity: 0,
-        filter: "blur(10px)",
-        x: -50,
-        duration: 1,
-        ease: "power2.out",
-        stagger: 0.2,
-        onComplete: () => {
-          setIsAnimationComplete(true);
-        },
-      });
-    });
-
-    return () => ctx.revert();
-  }, []);
   return (
-    <header ref={containerRef}>
-      <div className="flex justify-center items-center h-screen md:h-[200dvh] lg:h-screen w-full bg-[url('/hero-background.jpg')]  bg-top lg:bg-center xl:bg-top">
-        <div className="backdrop-blur-md bg-white/10 shadow-lg h-110 w-90 md:w-120 lg:h-125 lg:w-90 rounded-2xl border border-white/40 transition-all duration-500 ease-in-out">
-          <div className="grid grid-cols-1 grid-rows-[12%_88%] gap-5 md:gap-2  lg:gap-8 h-full w-full p-5 md:p-2 lg:p-10 rounded-2xl">
-            <div className="flex justify-center">
-              <h1 className="text-3xl font-roboto text-white login-title">
-                Login
-              </h1>
-            </div>
-            <form className="" action="">
-              <div className="flex flex-col h-full w-full items-center gap-7 lg:gap-4">
-                <div className="flex justify-center w-full form-element">
-                  <label className="sr-only" htmlFor="iemail">
-                    Email
-                  </label>
-                  <input
-                    required
-                    autoFocus
-                    type="text"
-                    id="iemail"
-                    name="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Email"
-                    className="w-50 border rounded-4xl p-2 border-white text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
-                  />
-                </div>
-                <div className="flex flex-col items-center justify-center form-element">
-                  <label className="sr-only" htmlFor="ipassword">
-                    Password
-                  </label>
-                  <input
-                    required
-                    type="password"
-                    id="ipassword"
-                    name="password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Password"
-                    className=" w-50 border rounded-4xl p-2 border-white text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent "
-                  />
-                  <div className="flex justify-end w-full mt-1">
-                    <a href="#" className="text-gray-300 text-sm">
-                      forgot password?
-                    </a>
-                  </div>
-                </div>
-                <div className="flex items-center justify-center flex-col gap-2">
-                  <div
-                    className={`group bg-gradient-to-bl  hover:bg-gradient-to-r from-black/30 to-blue-400 w-20 text-center p-2 rounded-3xl my-0 lg:my-6 form-element hover:bg-blue-400 hover:cursor-pointer  ${
-                      isAnimationComplete
-                        ? "transition-all duration-500 ease-in-out"
-                        : ""
-                    }`}
-                  >
-                    <button
-                      onClick={signIn}
-                      className="text-white font-roboto font-bold group-hover:cursor-pointer group-hover:text-blue-200 font-roboto "
-                    >
-                      {mode === "Login" ? "Login" : "Register"}
-                    </button>
-                  </div>
-                  {mode === "Login" && (
-                    <div className="form-element">
-                      <button
-                        onClick={signInGoogle}
-                        className="text-white font-bold group-hover:cursor-pointer group-hover:text-blue-200 font-roboto "
-                      >
-                        <Image
-                          className="cursor-pointer"
-                          src={logoGoogle.imgPath}
-                          alt="Logo Do Google"
-                          width={40}
-                          height={40}
-                        />
-                      </button>
-                    </div>
-                  )}
-                </div>
-                <div className="flex flex-col items-center gap-2 w-full form-element">
-                  <div className=" flex items-center gap-2">
-                    <label
-                      className="text-white text-nowrap text-sm font-roboto"
-                      htmlFor="iremember"
-                    >
-                      Remember me
-                    </label>
-                    <input
-                      id="iremember"
-                      name="remember"
-                      className="checked"
-                      type="checkbox"
-                    />
-                  </div>
-                  <div>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setMode(mode === "Login" ? "Register" : "Login")
-                      }
-                      className="text-blue-600 text-sm cursor-pointer font-bold"
-                    >
-                      {mode === "Login" ? `Criar conta` : `Já tenho conta`}
-                    </button>
-                  </div>
-                </div>
-              </div>
+    <section className="min-h-screen bg-surface-base px-4 pb-12 pt-36 text-ink-light sm:px-6 md:pt-40">
+      <div className="isolate relative mx-auto max-w-5xl overflow-hidden rounded-[2rem] border border-ink-light/10 bg-surface-panel p-2 shadow-2xl">
+        <div className={`relative flex items-center px-5 py-8 sm:px-10 md:min-h-[34rem] md:w-1/2 md:motion-safe:transition-transform md:motion-safe:duration-700 md:motion-safe:ease-in-out ${isLogin ? "md:translate-x-full" : ""}`}>
+          <div className="mx-auto w-full max-w-sm">
+            <h1 className="mb-7 text-3xl font-semibold tracking-tight sm:text-4xl">
+              {isLogin ? "Entre na sua conta" : "Crie sua conta"}
+            </h1>
+
+            <form method="post" onSubmit={signIn} className="grid gap-4">
+              <label className="grid gap-2 text-sm font-medium">
+                E-mail
+                <input
+                  className={inputStyle}
+                  type="email"
+                  autoComplete="email"
+                  placeholder="seu@email.com"
+                  required
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                />
+              </label>
+              <label className="grid gap-2 text-sm font-medium">
+                Senha
+                <input
+                  className={inputStyle}
+                  type="password"
+                  autoComplete={isLogin ? "current-password" : "new-password"}
+                  required
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                />
+              </label>
+              <button
+                type="submit"
+                className="mt-2 min-h-12 cursor-pointer rounded-xl bg-accent px-4 font-semibold text-surface-base transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                {isLogin ? "Entrar" : "Cadastrar"}
+              </button>
+              {isLogin && (
+                <button
+                  type="button"
+                  onClick={signInGoogle}
+                  className="flex min-h-12 cursor-pointer items-center justify-center gap-3 rounded-xl border border-ink-light/15 px-4 text-sm font-medium transition-colors hover:bg-ink-light/10 focus-visible:outline-2 focus-visible:outline-accent"
+                >
+                  <Image src={logoGoogle.imgPath} alt="" width={20} height={20} />
+                  Entrar com Google
+                </button>
+              )}
             </form>
+
+            <button
+              type="button"
+              onClick={() => {
+                setPassword("");
+                setMode(isLogin ? "Register" : "Login");
+              }}
+              className="mt-5 min-h-10 cursor-pointer rounded text-sm font-semibold text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+            >
+              {isLogin ? "Criar uma conta" : "Já tenho conta"}
+            </button>
+          </div>
+        </div>
+
+        <div className="pointer-events-none absolute inset-2 z-10 hidden md:block" aria-hidden="true">
+          <div className={`relative h-full w-1/2 overflow-hidden rounded-[1.5rem] border border-ink-light/10 bg-surface-raised shadow-2xl motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-in-out ${isLogin ? "" : "translate-x-full"}`}>
+            <Image
+              src={signStreetwear}
+              alt=""
+              fill
+              sizes="(min-width: 1100px) 504px, (min-width: 768px) 50vw, 1px"
+              className="object-cover object-[center_32%]"
+            />
           </div>
         </div>
       </div>
-    </header>
+    </section>
   );
 };
 
