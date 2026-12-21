@@ -3,7 +3,36 @@
 
 
 :root {
-  --background: #000000;
+  --background: var(--canvas);
+  --header-surface: #e8e8e8;
+  --footer-surface: #0e0e0e;
+  --ink-disabled: #ccc;
+  --canvas: #000;
+  --ink-light: #fff;
+  --surface-base: oklch(14.5% 0 0);
+  --surface-panel: oklch(20.5% 0 0);
+  --surface-raised: oklch(26.9% 0 0);
+  --surface-light: oklch(97% 0 0);
+  --ink-secondary: oklch(87% 0 0);
+  --ink-muted: oklch(70.8% 0 0);
+  --ink-subtle: oklch(55.6% 0 0);
+  --accent: oklch(89.7% 0.196 126.665);
+  --accent-hover: oklch(93.8% 0.127 124.321);
+  --info: oklch(70.7% 0.165 254.624);
+  --info-strong: oklch(62.3% 0.214 259.815);
+  --info-deep: oklch(54.6% 0.245 262.881);
+  --success-light: oklch(87.1% 0.15 154.449);
+  --success: oklch(79.2% 0.209 151.711);
+  --success-strong: oklch(72.3% 0.219 149.579);
+  --danger: oklch(70.4% 0.191 22.216);
+  --danger-strong: oklch(63.7% 0.237 25.331);
+  --gray-mid: oklch(70.7% 0.022 261.325);
+  --gray-light: oklch(92.8% 0.006 264.531);
+  --stone-light: oklch(86.9% 0.005 56.366);
+  --warm-light: oklch(98.7% 0.022 95.277);
+  --cool-light: oklch(95.1% 0.026 236.824);
+  --focus-alt: oklch(58.5% 0.233 277.117);
+  --shadow-alt: oklch(45.7% 0.24 277.023);
   --foreground: #171717;
   --card-bg-color: #22223b;
   --card-border-color: #4a4e69;
@@ -12,6 +41,34 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-canvas: var(--canvas);
+  --color-ink-light: var(--ink-light);
+  --color-surface-base: var(--surface-base);
+  --color-surface-panel: var(--surface-panel);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-light: var(--surface-light);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-info: var(--info);
+  --color-info-strong: var(--info-strong);
+  --color-info-deep: var(--info-deep);
+  --color-success-light: var(--success-light);
+  --color-success: var(--success);
+  --color-success-strong: var(--success-strong);
+  --color-danger: var(--danger);
+  --color-danger-strong: var(--danger-strong);
+  --color-gray-mid: var(--gray-mid);
+  --color-gray-light: var(--gray-light);
+  --color-stone-light: var(--stone-light);
+  --color-warm-light: var(--warm-light);
+  --color-cool-light: var(--cool-light);
+  --color-focus-alt: var(--focus-alt);
+  --color-shadow-alt: var(--shadow-alt);
+  --color-header-surface: var(--header-surface);
+  --color-footer-surface: var(--footer-surface);
   --font-sans: var(--font-inter);
 }
 
@@ -49,7 +106,7 @@ body {
 }
 
 .header-info {
-  color: black;
+  color: var(--foreground);
   font-weight: 400;
   font-size: 17px;
   text-decoration: none;
@@ -60,7 +117,7 @@ body {
 /* Aplica a barra de rolagem estilizada apenas na horizontal */
 .scrollbar-custom {
   scrollbar-width: thin; /* Firefox */
-  scrollbar-color: #ccc transparent; /* Firefox */
+  scrollbar-color: var(--ink-disabled) transparent; /* Firefox */
 }
 
 /* Chrome, Edge, Safari */
@@ -73,19 +130,19 @@ body {
 }
 
 .scrollbar-custom::-webkit-scrollbar-thumb {
-  background-color: rgba(255, 255, 255, 0.4);
+  background-color: color-mix(in srgb, var(--ink-light) 40%, transparent);
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid color-mix(in srgb, var(--ink-light) 20%, transparent);
   transition: background-color 0.3s;
 }
 
 .scrollbar-custom::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(255, 255, 255, 0.6);
+  background-color: color-mix(in srgb, var(--ink-light) 60%, transparent);
 }
 
 .card-container {
   border-radius: 1.3rem;
-  background: #fff;
+  background: var(--ink-light);
   position: relative;
 }
 
@@ -95,7 +152,7 @@ body {
   justify-content: center;
   content: "";
   height: 4rem;
-  background-color: rgb(0, 0, 0);
+  background-color: var(--canvas);
   width: 20%;
   top: 0;
   right: 0;
@@ -107,7 +164,7 @@ body {
   content: "";
   width: 1.3rem;
   aspect-ratio: 1;
-  background: radial-gradient(circle 1.35rem at bottom left, #fff 98%, #000) top
+  background: radial-gradient(circle 1.35rem at bottom left, var(--ink-light) 98%, var(--canvas)) top
     left;
 }
 
@@ -119,4 +176,14 @@ body {
 .card-back-button::after {
   right: 0;
   bottom: -1.3rem;
+}
+
+@layer components {
+  .storefront-light-text {
+    color: var(--ink-light);
+  }
+}
+
+:root:has(#mobile-menu[open]) {
+  overflow: hidden;
 }

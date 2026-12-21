@@ -41,25 +41,27 @@ const Header = () => {
   return (
     <header className="flex flex-col justify-center items-center w-full mt-30">
       
-       <article className="hidden md:flex justify-center w-full mx-20 h-[50%] border-t border-black/10">
-          <section className="flex w-[70%] justify-center items-center md:py-4 lg:py-2">
-            <nav className="grid grid-cols-5">
+       <article className="relative z-20 hidden w-full justify-center bg-header-surface md:flex">
+          <section className="w-full max-w-5xl px-3 sm:px-6">
+            <nav aria-label="Coleções e categorias" className="relative flex flex-wrap justify-center gap-x-1 gap-y-1 py-1 sm:gap-x-4">
               {headInfo.map((item) => (
                 <div
-                  className='relative'
+                  className='md:relative'
                   key={item.id}
                   >
                   <button
                     onClick={() => handleClick(item.id)}
-                    className="header-info"
+                    type="button"
+                    aria-expanded={activeId === item.id}
+                    className="min-h-10 cursor-pointer rounded-lg px-2 text-sm font-medium text-foreground hover:bg-canvas/10 focus-visible:outline-2 focus-visible:outline-accent sm:px-4"
                   >
                     {item.name}
                   </button>
                   {activeId === item.id && (
-                  <article className='absolute top-10 left-0 bg-black  min-w-[27rem] rounded-2xl z-10'>
+                  <article className='absolute inset-x-0 top-full z-10 rounded-2xl border border-canvas/15 bg-header-surface shadow-xl md:left-1/2 md:right-auto md:w-72 md:-translate-x-1/2'>
                     <section className='grid grid-cols-2 gap-x-8 gap-y-2 p-4'>
                       {item.links.map((link, index) => (
-                        <a key={index} href="#" className="whitespace-nowrap font-bold text-[#fcf8e9]">{link}</a>
+                        <a key={index} href="#" className="text-sm font-medium text-foreground hover:underline">{link}</a>
                       ))}
                     </section>
                   </article>
@@ -69,15 +71,16 @@ const Header = () => {
             </nav>
           </section>
         </article>
-         <article className='flex bg-[url(/hero-background.jpg)] justify-center w-full h-170 lg:h-210 p-4'>
+         <article className='flex justify-center w-full h-170 lg:h-210 p-4'>
         {show && (
             <div
               ref={heroimage}
               className='flex justify-center items-center w-[95%]'>
               <Image
-                className='w-full h-130 lg:h-190 object-cover rounded-3xl shadow-lg'
+                className='w-full h-130 lg:h-190 object-cover object-[38%_center] rounded-3xl shadow-lg'
               src={heroimages.imgPath}
-              alt="Hero Image"
+              alt="Três pessoas com roupas urbanas caminhando em uma rua industrial"
+              sizes="95vw"
             />
           </div>
         )}
