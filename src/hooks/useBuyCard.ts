@@ -1,26 +1,13 @@
 import { ProdutosTipos } from "@/app/types";
-import { auth, db } from "@/app/config/config-firebase";
-import { doc, increment, setDoc } from "firebase/firestore";
-import type { DocumentReference } from "firebase/firestore";
+import { auth } from "@/app/config/config-firebase";
+
 import { useRouter } from "next/navigation"; 
 import { useEffect, useState } from "react";
+import { addToCart } from "@/services/cartService"; 
 
 const useBuyCard = (produto: ProdutosTipos) => {
     const router = useRouter(); 
     const [showNotification, setShowNotification] = useState(false);
-
-    const addToCart = async (productRef: DocumentReference) => {
-    await setDoc(
-        productRef,
-        {
-          ...produto,
-          quantity: increment(1),
-          addedAt: new Date(),
-        },
-        { merge: true }
-      );
-  }
-
 
   const handleBuyNow = async () => {
     const user = auth.currentUser;
@@ -29,10 +16,8 @@ const useBuyCard = (produto: ProdutosTipos) => {
       return;
     }
     try {
-      const itemRef = doc(db, "users", user.uid, "cart", produto.id);
+      await addToCart(user.uid, produto)
   
-      await addToCart(itemRef)
-
       router.push("/cart"); 
       
     } catch (err) {
@@ -49,9 +34,9 @@ const useBuyCard = (produto: ProdutosTipos) => {
     }
 
     try {
-      const itemRef = doc(db, "users", user.uid, "cart", produto.id);
 
-      await addToCart(itemRef)
+
+      await addToCart(user.uid, produto)
       setShowNotification(true);
       
     } catch (err) {
