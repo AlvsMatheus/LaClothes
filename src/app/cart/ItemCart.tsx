@@ -1,18 +1,13 @@
-import React from 'react'
-import type { ProductCart } from './CartItemsType'
+import type { Product } from './CartItemsType'
 import Image from 'next/image'
 import { db } from '../config/config-firebase'
 import { doc, updateDoc, deleteDoc } from 'firebase/firestore'
 import { Trash2, Minus, Plus } from "lucide-react"
 
 
-
-interface Product {
-    item: ProductCart
-    userId: string
-}
-
 const ItemCart = ( { item, userId }: Product ) => {
+
+  console.log(item)
   
 
   const handleIncrease = async () => {
@@ -64,7 +59,7 @@ const ItemCart = ( { item, userId }: Product ) => {
                   className='cursor-pointer p-2 bg-ink-light/20 rounded-full hover:bg-ink-light/40 '>
                     <Minus size={10} className="text-ink-light" />
                   </button>
-                  <span>{item.quantity}</span>
+                  <span>{Number(item.quantity)}</span>
                   <button 
                   onClick={handleIncrease}
                   className="cursor-pointer p-2 bg-ink-light/20 rounded-full hover:bg-ink-light/40">

@@ -1,7 +1,7 @@
 "use client";
 
 import { auth, db } from "@/app/config/config-firebase";
-import { doc, setDoc } from "firebase/firestore";
+import { doc, increment, setDoc } from "firebase/firestore";
 import { ProdutosTipos } from "@/app/types";
 import Image from "next/image";
 import Link from "next/link";
@@ -17,9 +17,9 @@ interface cardItem {
 const BuyCard = ({ produto }: cardItem) => {
   const router = useRouter(); 
   const [showNotification, setShowNotification] = useState(false);
+  console.log( "esse produto contém:", produto)
 
 
-  // Fluxo de COMPRA IMEDIATA: Adiciona e Redireciona APÓS confirmação do Firebase.
   const handleBuyNow = async (produto: ProdutosTipos) => {
     const user = auth.currentUser;
     if (!user) {
@@ -28,46 +28,47 @@ const BuyCard = ({ produto }: cardItem) => {
     }
     try {
       const itemRef = doc(db, "users", user.uid, "cart", produto.id);
-      await setDoc(
+       await setDoc(
         itemRef,
         {
           ...produto,
-          quantity: 1,
+          quantity: increment(1),
           addedAt: new Date(),
         },
         { merge: true }
       );
+
       
       console.log("Produto adicionado. Redirecionando para o carrinho...");
 
-      // Redirecionamento seguro: SÓ acontece após o await ser completado.
       router.push("/cart"); 
       
     } catch (err) {
-      console.error(err);
       alert("Ocorreu um erro ao processar a compra imediata.");
     }
   };
 
-  // Fluxo ADICIONAR AO CARRINHO: Apenas adiciona e mostra notificação.
   const handleAddToCart = async (produto: ProdutosTipos) => {
     const user = auth.currentUser;
     if (!user) {
       alert("Você precisa estar logado para adicionar ao carrinho");
       return;
     }
+
     try {
       const itemRef = doc(db, "users", user.uid, "cart", produto.id);
-      await setDoc(
+
+       await setDoc(
         itemRef,
         {
           ...produto,
-          quantity: 1,
+          quantity: increment(1),
           addedAt: new Date(),
         },
         { merge: true }
-      ); 
-      console.log("Produto adicionado ao carrinho");
+      );
+
+       
       
       setShowNotification(true);
     } catch (err) {

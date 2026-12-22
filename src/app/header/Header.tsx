@@ -42,7 +42,7 @@ const Header = () => {
     <header className="flex flex-col justify-center items-center w-full mt-30">
       
        <article className="relative z-20 hidden w-full justify-center bg-header-surface md:flex">
-          <section className="w-full max-w-5xl px-3 sm:px-6">
+          <section className="site-container">
             <nav aria-label="Coleções e categorias" className="relative flex flex-wrap justify-center gap-x-1 gap-y-1 py-1 sm:gap-x-4">
               {headInfo.map((item) => (
                 <div
@@ -71,16 +71,16 @@ const Header = () => {
             </nav>
           </section>
         </article>
-         <article className='flex justify-center w-full h-170 lg:h-210 p-4'>
+         <article className='site-container flex h-170 items-center lg:h-210'>
         {show && (
             <div
               ref={heroimage}
-              className='flex justify-center items-center w-[95%]'>
+              className='w-full'>
               <Image
                 className='w-full h-130 lg:h-190 object-cover object-[38%_center] rounded-3xl shadow-lg'
               src={heroimages.imgPath}
               alt="Três pessoas com roupas urbanas caminhando em uma rua industrial"
-              sizes="95vw"
+              sizes="(min-width: 1600px) 1504px, (min-width: 534px) 94vw, calc(100vw - 32px)"
             />
           </div>
         )}

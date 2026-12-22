@@ -108,7 +108,7 @@ const ItemsSection = ({ label, category }: ItemsSectionProps) => {
 
   const scroll = (direction: "left" | "right") => {
     if (!scrollRef.current) return;
-    const amount = 1000;
+    const amount = scrollRef.current.clientWidth;
     scrollRef.current.scrollBy({
       left: direction === "right" ? amount : -amount,
       behavior: "smooth",
@@ -116,74 +116,58 @@ const ItemsSection = ({ label, category }: ItemsSectionProps) => {
   };
 
   return (
-    <article id={category} ref={sectionRef} className="scroll-mt-40 flex flex-col min-h-screen py-10">
-      <section className="flex justify-start items-center w-full">
-        <div className="flex flex-col gap-10 justify-center items-center ps-10 md:ps-20">
+    <article id={category} ref={sectionRef} className="site-container min-w-0 scroll-mt-40 py-10">
+      <div className="flex items-end justify-between gap-4">
+        <div className="flex flex-col items-start gap-10">
           <div className="flex flex-col gap-2">
-            <h1 className="text-header-surface font-bold text-5xl">{label}</h1>
+            <h1 className="text-5xl font-bold text-header-surface">{label}</h1>
             <div
-              className={`h-1 bg-header-surface transition-all ease-in-out duration-1000 ${
-                underline ? "w-[100%]" : "w-[0%]"
+              className={`h-1 bg-header-surface transition-all duration-1000 ease-in-out ${
+                underline ? "w-full" : "w-0"
               }`}
             />
           </div>
-          <div className="flex w-full">
-            <a
-              className="relative group w-30 border-2 border-header-surface rounded overflow-hidden" style={{ color: "var(--header-surface, #e8e8e8)" }}
-              href="#"
-            >
-              <span className="relative z-10 block px-3 py-2 text-[18px] font-extralight leading-5 group-hover:text-black">
-                VER TODOS
-              </span>
-              <div
-                className="absolute top-0 left-0 w-[0%] group-hover:w-[100%]
-               h-full bg-header-surface transition-all ease-in-out duration-500"
-              />
-            </a>
-          </div>
+          <a
+            className="group relative w-30 overflow-hidden rounded border-2 border-header-surface"
+            style={{ color: "var(--header-surface, #e8e8e8)" }}
+            href="#"
+          >
+            <span className="relative z-10 block px-3 py-2 text-[18px] font-extralight leading-5 group-hover:text-black">
+              VER TODOS
+            </span>
+            <div className="absolute inset-y-0 left-0 w-0 bg-header-surface transition-all duration-500 ease-in-out group-hover:w-full" />
+          </a>
         </div>
-      </section>
-      <section>
-        {/* move to right and left */}
-        <section className="hidden lg:flex justify-end w-full h-20">
-          <div className="flex justify-between items-center p-6 h-full w-40 text-ink-light">
-            <button
-              type="button" className="storefront-light-text group hover:cursor-pointer"
-              aria-label="Ver produtos anteriores" onClick={() => scroll("left")}
-            >
-              <ArrowLeft
-                height={40}
-                width={40}
-                className="group-hover:scale-120 transition-all ease-in-out "
-              />
-            </button>
-            <button
-              type="button" className="storefront-light-text group hover:cursor-pointer"
-              aria-label="Ver pr?ximos produtos" onClick={() => scroll("right")}
-            >
-              <ArrowRight
-                height={40}
-                width={40}
-                className="group-hover:scale-120 transition-all ease-in-out"
-              />
-            </button>
-          </div>
-        </section>
-        <section
-          ref={scrollRef}
-          className="flex items-center w-full overflow-auto scrollbar-custom backdrop-blur-sm h-140"
-        >
-          <div>
-            <section className="w-[2000px] grid grid-cols-20 gap-90">
-              {produtos.map((item) => (
-                <Link href={`/buy/${item.id}`} key={item.id}>
-                  <ItemsCard item={item} />
-                </Link>
-              ))}
-            </section>
-          </div>
-        </section>
-      </section>
+
+        <div className="hidden shrink-0 items-center gap-4 lg:flex">
+          <button
+            type="button"
+            aria-label="Ver produtos anteriores"
+            onClick={() => scroll("left")}
+            className="storefront-light-text group cursor-pointer"
+          >
+            <ArrowLeft size={40} className="transition-transform ease-in-out group-hover:scale-120" />
+          </button>
+          <button
+            type="button"
+            aria-label="Ver produtos seguintes"
+            onClick={() => scroll("right")}
+            className="storefront-light-text group cursor-pointer"
+          >
+            <ArrowRight size={40} className="transition-transform ease-in-out group-hover:scale-120" />
+          </button>
+        </div>
+      </div>
+
+      <div ref={scrollRef} className="scrollbar-custom mt-6 min-w-0 overflow-x-auto overscroll-x-contain">
+        <div className="flex w-max gap-4 pb-3 md:gap-6">
+          {produtos.map((item) => (
+            <Link className="shrink-0" href={`/buy/${item.id}`} key={item.id}>
+              <ItemsCard item={item} />
+            </Link>
+          ))}
+        </div>
+      </div>
     </article>
   );
 };

@@ -1,14 +1,9 @@
-import React from "react";
-import type { ProductCart } from "./CartItemsType";
+import type { Product } from "./CartItemsType";
 import Image from "next/image";
 import { Trash2, Minus, Plus } from "lucide-react";
 import { db } from "../config/config-firebase";
 import { doc, updateDoc, deleteDoc } from "firebase/firestore";
 
-interface Product {
-  item: ProductCart;
-  userId: string;
-}
 
 const ItemCart = ({ item, userId }: Product) => {
   const handleIncrease = async () => {

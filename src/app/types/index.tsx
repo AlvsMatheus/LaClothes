@@ -6,6 +6,7 @@ export interface ProdutosTipos{
   imgPath: string;
   category: string;
   emAlta?: boolean;
+  
 }
 
 export interface ItemsSectionProps {

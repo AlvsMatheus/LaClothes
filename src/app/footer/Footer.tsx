@@ -4,22 +4,22 @@ import { logoGithub, logoLinkedin } from '@/assets'
 
 const Footer = () => {
   return (
-    <article className='flex flex-col gap-5 md:gap-20 w-full h-100 bg-footer-surface'>
-        <section className='h-50 md:h-full px-5 py-2 md:px-0 md:py-0 grid grid-cols-[1fr_1fr] items-center md:grid md:grid-cols-2 md:items-center md:justify-items-center '>
-            <ul className='flex flex-col justify-center items-center gap-2 text-ink-light'>
+    <article className='flex min-h-100 w-full flex-col justify-between gap-5 bg-footer-surface py-5 md:gap-20'>
+        <section className='site-container grid min-h-50 grid-cols-2 items-start content-center gap-x-6'>
+            <ul className='flex flex-col justify-center items-start gap-2 text-ink-light'>
                 <li>Meu perfil</li>
                 <li>Meu carrinho</li>
                 <li>Produtos</li>
             </ul>
-            <ul className='flex flex-col justify-center items-center gap-2 text-ink-light'>
+            <ul className='flex flex-col items-start gap-2 justify-self-end text-ink-light'>
                 <li>Sobre Nós</li>
                 <li>Contate-nos</li>
                 <li className='md:text-center'>{':)'}</li>
             </ul>
         </section>
-        <section className='w-full grid gap-2 md:gap-0 md:grid-cols-[1fr_1fr] justify-items-center p-5 text-ink-light'>
+        <section className='site-container flex flex-wrap items-center justify-between gap-4 text-ink-light'>
             <section className='flex items-center'>&copy;Matheus Alves {new Date().getFullYear()} all rights reserved</section>
-            <section className='flex items-center justify-center gap-4'>
+            <section className='ms-auto flex items-center gap-4'>
                 <span>
                 <a 
                 target='_blank'

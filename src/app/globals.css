@@ -3,6 +3,9 @@
 
 
 :root {
+  --container-max-width: 1600px;
+  --container-padding: clamp(16px, 3vw, 48px);
+
   --background: var(--canvas);
   --header-surface: #e8e8e8;
   --footer-surface: #0e0e0e;
@@ -70,6 +73,14 @@
   --color-header-surface: var(--header-surface);
   --color-footer-surface: var(--footer-surface);
   --font-sans: var(--font-inter);
+}
+
+.site-container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
 }
 
 body {

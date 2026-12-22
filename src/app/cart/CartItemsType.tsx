@@ -5,3 +5,8 @@ export interface ProductCart {
     imgPath: string,
     quantity: number
 }
+
+export interface Product {
+    item: ProductCart
+    userId: string
+}

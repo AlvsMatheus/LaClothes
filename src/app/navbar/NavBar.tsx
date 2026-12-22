@@ -95,7 +95,7 @@ const NavBar = () => {
         </div>
 
         {/* Mobile */}
-        <div className="md:hidden flex items-center justify-between h-20 px-4 relative">
+        <div className="site-container relative flex h-20 items-center justify-between md:hidden">
           <button type="button" aria-label="Abrir menu" aria-haspopup="dialog" aria-controls="mobile-menu" className="grid size-11 place-items-center rounded-full hover:bg-canvas/10" onClick={() => mobileMenuRef.current?.showModal()}>
             <Menu />
           </button>
@@ -108,10 +108,10 @@ const NavBar = () => {
 
         {/* Desktop */}
         <div className="hidden h-20 w-full items-center justify-center md:flex">
-          <section className="grid grid-cols-3 justify-items-center items-center w-[85%]">
+          <section className="site-container grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center">
             <div
               role="search"
-              className="group/search relative w-full max-w-xs"
+              className="group/search relative w-full max-w-xs justify-self-start"
               onKeyDown={(event) => {
                 if (event.key === "Escape" && search) {
                   setSearch("");
@@ -170,10 +170,10 @@ const NavBar = () => {
                 </ul>
               )}
             </div>
-            <Link href="/">
+            <Link href="/" className="justify-self-center">
               <Image className="h-10 w-30" src={logoImg.imgPath} alt="Logo" />
             </Link>
-            <span className="flex gap-3">
+            <span className="flex items-center gap-3 justify-self-end">
               <Link href="/user">
                 <User />
               </Link>

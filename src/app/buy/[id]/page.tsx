@@ -1,7 +1,7 @@
 "use client"
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useParams } from 'next/navigation'
-import { db } from '.././../config/config-firebase'  // ajuste o path se precisar
+import { db } from '.././../config/config-firebase' 
 import { doc, getDoc } from 'firebase/firestore'
 import BuyCard from './BuyCard'
 import type { ProdutosTipos } from '@/app/types'
