@@ -7,17 +7,12 @@ import { db } from "../config/config-firebase";
 import { collection, onSnapshot } from "firebase/firestore";
 import icons from "./index";
 import ButtonFill from "../components/ButtonFill";
-import type { ProductCart } from "./CartItemsType";
+import type { ProductCart, Frete } from ".";
 import useAuth from "@/hooks/useAuth";
 import { useRouter } from "next/navigation";
 import { loadingImg } from '@/assets'
 
-interface Frete {
-  id: string;
-  nome: string;
-  preco: string;
-  prazo: string;
-}
+
 
 const PaySection = () => {
   const router = useRouter();
@@ -35,9 +30,6 @@ const PaySection = () => {
     refetch,
   } = useCalcularFrete(cep, cartItems.length);
 
-  // --- 2. CHAMADA DE TODOS OS useEffect's ---
-
-  // 2a. Carregamento do carrinho do Firebase
   useEffect(() => {
     if (authLoading || !user) return;
     const userId = user.uid
@@ -49,18 +41,16 @@ const PaySection = () => {
       })) as ProductCart[];
       setCartItems(items);
     });
-    return () => unsubscribe(); // Limpa o listener
+    return () => unsubscribe(); 
   }, [user, authLoading]);
 
-  // 2b. Cálculo do subtotal
   useEffect(() => {
     const newSubtotal = cartItems.reduce((acc, item) => {
       return acc + Number(item.price) * item.quantity;
     }, 0);
     setSubTotal(newSubtotal);
   }, [cartItems]);
-  
-  // --- 3. LÓGICA E FUNÇÕES ---
+ 
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -81,20 +71,19 @@ const PaySection = () => {
   const handlePayment = async () => {
 
     if (!user) {
-            // Redireciona para login se o usuário não estiver autenticado
+ 
             router.push("/sign"); 
             return;
         }
 
-    // 🚨 CORREÇÃO: Checa se o carrinho está vazio antes de chamar a API 🚨
     if (cartItems.length === 0) {
-        // Use uma mensagem clara no console e/ou exiba um modal na tela real
+       
         console.error("O carrinho está vazio. Adicione itens antes de prosseguir.");
         return;
     }
 
     if (!freteSelecionado) {
-        // Checa se uma opção de frete foi selecionada
+
         console.error("Por favor, selecione uma opção de frete.");
         return;
     }
@@ -110,19 +99,16 @@ const PaySection = () => {
       });
 
       if (!res.ok) {
-        // Tenta extrair o erro do corpo da resposta para debug
         const errorData = await res.json();
         throw new Error(errorData.error || "Falha ao criar sessão de pagamento");
       }
 
       const { url } = await res.json();
-      window.location.href = url; // Redireciona para a página do Stripe
+      window.location.href = url; 
     } catch (error) {
       console.error("Ocorreu um erro ao tentar ir para o pagamento:", error);
     }
   };
-
-  // --- 4. RETORNOS ANTECIPADOS (LOADING/AUTH) ---
 
   if (authLoading) {
         return (
@@ -147,9 +133,6 @@ const PaySection = () => {
             </div>
         )
     }
-
-
-  // --- 5. VARIÁVEL JSX CONDICIONAL ---
 
   const paymentButton = !user ? (
         <ButtonFill

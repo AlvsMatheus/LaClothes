@@ -5,7 +5,7 @@ import { auth, db } from "../config/config-firebase";
 import { collection, doc, onSnapshot } from "firebase/firestore";
 import Sign from "../sign/Sign";
 import ItemCart from "./ItemCart";
-import type { ProductCart } from "./CartItemsType";
+import type { ProductCart } from ".";
 import ItemCartMobile from "./ItemCartMobile";
 import PaySection from "./PaySection";
 import ButtonFill from "../components/ButtonFill";

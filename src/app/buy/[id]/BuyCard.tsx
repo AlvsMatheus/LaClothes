@@ -1,94 +1,24 @@
 "use client";
 
-import { auth, db } from "@/app/config/config-firebase";
-import { doc, increment, setDoc } from "firebase/firestore";
 import { ProdutosTipos } from "@/app/types";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, ShoppingBag } from "lucide-react";
-import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation"; 
 import icons from ".";
+import useBuyCard from "@/hooks/useBuyCard";
 
-interface cardItem {
-  produto: ProdutosTipos;
+interface CardItem {
+  produto: ProdutosTipos
 }
+const BuyCard = ({produto} : CardItem) => {
 
-const BuyCard = ({ produto }: cardItem) => {
-  const router = useRouter(); 
-  const [showNotification, setShowNotification] = useState(false);
-  console.log( "esse produto contém:", produto)
-
-
-  const handleBuyNow = async (produto: ProdutosTipos) => {
-    const user = auth.currentUser;
-    if (!user) {
-      alert("Você precisa estar logado para comprar");
-      return;
-    }
-    try {
-      const itemRef = doc(db, "users", user.uid, "cart", produto.id);
-       await setDoc(
-        itemRef,
-        {
-          ...produto,
-          quantity: increment(1),
-          addedAt: new Date(),
-        },
-        { merge: true }
-      );
-
-      
-      console.log("Produto adicionado. Redirecionando para o carrinho...");
-
-      router.push("/cart"); 
-      
-    } catch (err) {
-      alert("Ocorreu um erro ao processar a compra imediata.");
-    }
-  };
-
-  const handleAddToCart = async (produto: ProdutosTipos) => {
-    const user = auth.currentUser;
-    if (!user) {
-      alert("Você precisa estar logado para adicionar ao carrinho");
-      return;
-    }
-
-    try {
-      const itemRef = doc(db, "users", user.uid, "cart", produto.id);
-
-       await setDoc(
-        itemRef,
-        {
-          ...produto,
-          quantity: increment(1),
-          addedAt: new Date(),
-        },
-        { merge: true }
-      );
-
-       
-      
-      setShowNotification(true);
-    } catch (err) {
-      console.error(err);
-    }
-  };
-
-
-
-  useEffect(() => {
-    if (showNotification) {
-        const timer = setTimeout(() => setShowNotification(false), 3000);
-        return () => clearTimeout(timer);
-    }
-  }, [showNotification]);
-
-  const price = new Intl.NumberFormat("pt-BR", {
-    style: "currency",
-    currency: "BRL",
-  }).format(produto.price);
+  const { 
+    price, 
+    showNotification,
+    handleAddToCart,
+    handleBuyNow
+    } = useBuyCard(produto)
+ 
 
   return (
     <article className="relative mx-auto w-full max-w-6xl rounded-[2rem] bg-surface-panel text-ink-light">
@@ -144,7 +74,7 @@ const BuyCard = ({ produto }: cardItem) => {
           <div className="grid gap-3">
             <button
               type="button"
-              onClick={() => handleBuyNow(produto)}
+              onClick={handleBuyNow}
               className="flex min-h-12 cursor-pointer items-center justify-between rounded-xl bg-accent px-4 font-semibold text-surface-base transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               Comprar
@@ -152,7 +82,7 @@ const BuyCard = ({ produto }: cardItem) => {
             </button>
             <button
               type="button"
-              onClick={() => handleAddToCart(produto)}
+              onClick={handleAddToCart}
               className="flex min-h-12 cursor-pointer items-center justify-between storefront-light-text rounded-xl border border-ink-light/20 px-4 font-medium transition-colors hover:bg-ink-light/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               Adicionar ao carrinho

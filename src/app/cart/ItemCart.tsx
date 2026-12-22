@@ -1,37 +1,17 @@
-import type { Product } from './CartItemsType'
-import Image from 'next/image'
-import { db } from '../config/config-firebase'
-import { doc, updateDoc, deleteDoc } from 'firebase/firestore'
+import type { Product } from '.'
 import { Trash2, Minus, Plus } from "lucide-react"
+import Image from 'next/image'
+import useCart from '@/hooks/useCart'
 
 
 const ItemCart = ( { item, userId }: Product ) => {
 
-  console.log(item)
+  const {
+    handleIncrease,
+    handleDecrease,
+    handleDelete
+  } = useCart({item, userId})
   
-
-  const handleIncrease = async () => {
-    const itemRef = doc(db, "users", userId, "cart", item.id)
-    await updateDoc(itemRef, {
-      quantity: item.quantity + 1,
-    })
-  }
-
-  const handleDecrease = async () => {
-    const itemRef = doc(db, "users", userId, "cart", item.id)
-    if (item.quantity > 1) {
-      await updateDoc(itemRef, {
-        quantity: item.quantity - 1,
-      })
-    } else {   
-      await deleteDoc(itemRef)
-    }
-  }
-
-  const handleDelete = async () => {
-    const itemRef = doc(db, "users", userId, "cart", item.id )
-    await deleteDoc(itemRef)
-  }
 
 
   return (
